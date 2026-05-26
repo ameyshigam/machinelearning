@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" placeholder="Enter number" id="num">
+    <button onclick="Fetch()">Submit</button>
+    <p id="result"></p>
+    <script>
+        function Fetch(){
+        let n = document.getElementById("num").value;
+        fetch("http://127.0.0.1:5000/factorial?n="+n)
+         .then(result=>result.json())
+            .then(data =>{
+                let p = document.getElementById("result");
+                p.innerText = "Factorial is: " + data.ans;
+            })
+         .catch(error => console.log('Error:', error));
+        }
+    </script>
+</body>
+</html>
